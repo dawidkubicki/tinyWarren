@@ -161,6 +161,12 @@ venv.bak/
 .spyderproject
 .spyproject
 
+# tinyWarren
+config.yaml          # user-specific; commit config.example.yaml instead
+*.db
+*.db-journal
+.tinywarren/         # gemini playwright profile
+
 # Rope project settings
 .ropeproject
 

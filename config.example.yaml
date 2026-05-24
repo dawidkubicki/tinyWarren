@@ -1,0 +1,55 @@
+# tinyWarren configuration. Copy to config.yaml and edit.
+# Secrets (API keys) live in .env, NOT here.
+
+# paper | live  -- live ALSO requires env TINYWARREN_ALLOW_LIVE=yes
+mode: paper
+
+# If true, the strategy still runs and orders are logged, but NOTHING is sent
+# to the broker. Recommended while developing. Set false to actually trade.
+dry_run: true
+
+# Symbols the system looks at and is allowed to trade.
+watchlist:
+  - AAPL
+  - MSFT
+  - NVDA
+  - GOOGL
+  - AMZN
+
+loop:
+  interval_seconds: 900       # how often the loop runs (15 min)
+  market_hours_only: true     # skip iterations when the US market is closed
+  max_iterations: null        # null = run forever; set an int for a bounded run
+
+data:
+  bar_timeframe: "1Day"       # 1Min, 5Min, 15Min, 1Hour, 1Day
+  lookback_days: 90           # how much history to pull for indicators
+  feed: "iex"                 # iex (free) or sip (paid). Paper accounts use iex.
+
+llm:
+  enabled: true
+  base_url: "http://localhost:11434"
+  model: "llama3.1"           # any model you've pulled with `ollama pull`
+  temperature: 0.2
+  timeout_seconds: 120
+  num_ctx: 8192
+
+gemini:
+  enabled: false              # turn on only if you have Playwright set up
+  user_data_dir: "~/.tinywarren/gemini-profile"
+  headless: false             # first run must be headed so you can log in
+  timeout_seconds: 120
+  url: "https://gemini.google.com/app"
+
+strategy:
+  long_only: true             # paper-safe default; no shorting
+  max_gross_exposure: 0.60    # fraction of equity deployed across all positions
+  max_position_weight: 0.20   # cap per single symbol
+  min_trade_notional: 50.0    # skip trades smaller than this ($) to avoid churn
+  cash_reserve_pct: 0.05      # always keep this fraction of equity in cash
+  stop_loss_pct: 0.08         # force-exit a position down more than this (8%)
+  rebalance_threshold: 0.03   # only trade if target vs current weight diff > 3%
+  allow_fractional: false     # whole shares only if false
+
+storage:
+  db_path: "tinywarren.db"    # SQLite file (gitignored)

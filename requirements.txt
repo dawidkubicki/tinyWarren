@@ -1,0 +1,14 @@
+# Core runtime dependencies. Install with: pip install -r requirements.txt
+# (or `pip install -e .` to use pyproject.toml)
+alpaca-py>=0.33
+pydantic>=2.7
+PyYAML>=6.0
+python-dotenv>=1.0
+requests>=2.31
+
+# Optional: only needed if gemini.enabled = true in config.
+# After installing, also run: playwright install chromium
+playwright>=1.44
+
+# Dev / tests
+pytest>=8.0

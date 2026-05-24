@@ -1,0 +1,24 @@
+# systemd unit for the tinyWarren loop.
+# Install:
+#   sudo cp deploy/tinywarren.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now tinywarren
+# Logs: journalctl -u tinywarren -f
+
+[Unit]
+Description=tinyWarren LLM-assisted stock trading loop
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Adjust user and paths to your box.
+User=trader
+WorkingDirectory=/opt/tinyWarren
+Environment=PYTHONUNBUFFERED=1
+# Ollama must be running (e.g. its own service) and reachable at OLLAMA_BASE_URL.
+ExecStart=/opt/tinyWarren/venv/bin/tinywarren run --config /opt/tinyWarren/config.yaml
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
